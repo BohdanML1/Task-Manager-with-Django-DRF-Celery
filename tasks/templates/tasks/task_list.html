@@ -1,0 +1,23 @@
+<h1>Мої завдання</h1>
+<a href="{% url 'task_create' %}">Додати нове завдання</a>
+
+<h2>Завдання, що скоро мають дедлайн (до 1 дня)</h2>
+<ul>
+    {% for task in upcoming_tasks %}
+        <li><strong>{{ task.title }}</strong> – дедлайн: {{ task.due_date }} ❗</li>
+    {% empty %}
+        <li>Немає термінових завдань</li>
+    {% endfor %}
+</ul>
+
+<h2>Всі завдання</h2>
+<ul>
+    {% for task in tasks %}
+        <li>
+            <strong>{{ task.title }}</strong> – дедлайн: {{ task.due_date }}
+            {% if task.completed %}✅{% else %}❌{% endif %}
+        </li>
+    {% empty %}
+        <li>Завдань немає</li>
+    {% endfor %}
+</ul>
